@@ -6,7 +6,7 @@ import logoPic from "../components/images/lgo.png";
 export default function Hero() {
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const scrollToSection = (id) => {
+  const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
     element?.scrollIntoView({ behavior: "smooth" });
     setMenuOpen(false);
@@ -21,7 +21,7 @@ export default function Hero() {
       {/* Navbar */}
       <nav
         className="fixed top-0 left-0 w-full z-50 px-6 lg:px-12 py-6 flex items-center justify-between 
-      bg-black/00 backdrop-blur-xl border-b border-gray-800/30"
+        bg-black/00 backdrop-blur-xl border-b border-gray-800/30"
       >
         {/* Logo */}
         <div className="flex items-center space-x-3">
@@ -65,6 +65,7 @@ export default function Hero() {
         <button
           onClick={() => setMenuOpen(!menuOpen)}
           className="md:hidden text-white p-2"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
         >
           {menuOpen ? <X size={28} /> : <Menu size={28} />}
         </button>
@@ -104,24 +105,26 @@ export default function Hero() {
               </div>
             </div>
 
+            {/* Main Heading - Fixed */}
             <h1 className="text-5xl lg:text-7xl font-bold text-white leading-tight">
-              Hi, I'm 
-             <h1 className="text-5xl lg:text-7xl font-bold text-white leading-tight">
-              Hi, I'm 
+              Hi, I'm
               <span className="block">
-                <span className="relative w-fit mx-auto mt-2 text-[#E8602E]  bg-[#E8602E21] inline-block border border-[#E8602E] px-2 italic font-machina pt-[.06rem]">
+                <span className="relative w-fit mx-auto mt-2 text-[#E8602E] bg-[#E8602E21] inline-block border border-[#E8602E] px-2 italic font-machina pt-[.06rem]">
                   Jatin Hasiwal
+
                   {/* Top Left Dot */}
-                  <span className="absolute aspect-square h-1  bg-white z-10 top-0 left-0 -translate-x-1/2 -translate-y-1/2"></span>
+                  <span className="absolute aspect-square h-1 bg-white z-10 top-0 left-0 -translate-x-1/2 -translate-y-1/2"></span>
+
                   {/* Top Right Dot */}
-                  <span className="absolute aspect-square h-1  bg-white z-10 top-0 right-0 translate-x-1/2 -translate-y-1/2"></span>
+                  <span className="absolute aspect-square h-1 bg-white z-10 top-0 right-0 translate-x-1/2 -translate-y-1/2"></span>
+
                   {/* Bottom Right Dot */}
                   <span className="absolute aspect-square h-1 bg-white z-10 bottom-0 right-0 translate-x-1/2 translate-y-1/2"></span>
+
                   {/* Bottom Left Dot */}
                   <span className="absolute aspect-square h-1 bg-white z-10 bottom-0 left-0 -translate-x-1/2 translate-y-1/2"></span>
                 </span>
               </span>
-            
             </h1>
 
             <p className="text-xl text-gray-400 leading-relaxed">
@@ -158,6 +161,7 @@ export default function Hero() {
                 href="https://github.com/jatinhasiwal"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="GitHub"
                 className="w-12 h-12 bg-gray-900 border border-gray-800 rounded-lg flex items-center justify-center 
                 text-gray-400 hover:text-[#E8602E] hover:border-[#E8602E]/50 transition-all hover:scale-110"
               >
@@ -168,6 +172,7 @@ export default function Hero() {
                 href="https://linkedin.com/in/jatinhasiwal1/"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="LinkedIn"
                 className="w-12 h-12 bg-gray-900 border border-gray-800 rounded-lg flex items-center justify-center 
                 text-gray-400 hover:text-[#E8602E] hover:border-[#E8602E]/50 transition-all hover:scale-110"
               >
@@ -176,6 +181,7 @@ export default function Hero() {
 
               <a
                 href="mailto:jatinhasiwal2003@gmail.com"
+                aria-label="Email"
                 className="w-12 h-12 bg-gray-900 border border-gray-800 rounded-lg flex items-center justify-center 
                 text-gray-400 hover:text-[#E8602E] hover:border-[#E8602E]/50 transition-all hover:scale-110"
               >
@@ -203,7 +209,9 @@ export default function Hero() {
                     Jatin Hasiwal
                   </div>
 
-                  <div className="text-[#E8602E] text-sm">Uttar Pradesh</div>
+                  <div className="text-[#E8602E] text-sm">
+                    Uttar Pradesh
+                  </div>
                 </div>
               </div>
             </div>
